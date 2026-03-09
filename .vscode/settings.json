@@ -1,0 +1,30 @@
+{
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.useEnvironmentsExtension": true,
+    "chat.tools.terminal.autoApprove": {
+        "/^python -m pytest tests/test_scanner\\.py -v$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "C:/Users/bryan/AppData/Local/Python/pythoncore-3.14-64/python.exe": true,
+        "/^python -c \"from tests\\.test_false_positive_exif import \\*\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    },
+    "terminal.integrated.profiles.windows": {
+        "PowerShell (venv)": {
+            "source": "PowerShell",
+            "args": [
+                "-NoExit",
+                "-Command",
+                "Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process; if (Test-Path .venv\\Scripts\\Activate.ps1) { & .venv\\Scripts\\Activate.ps1 }"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell (venv)"
+}

@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-deduper"
+version = "0.1.0"
+description = "Simple GUI utility to detect duplicate photos and manage EXIF metadata"
+readme = "README.md"
+requires-python = ">=3.14,<4"

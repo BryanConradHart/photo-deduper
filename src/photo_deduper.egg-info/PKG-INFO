@@ -1,0 +1,76 @@
+Metadata-Version: 2.4
+Name: photo-deduper
+Version: 0.1.0
+Summary: Simple GUI utility to detect duplicate photos and manage EXIF metadata
+Requires-Python: <4,>=3.14
+Description-Content-Type: text/markdown
+
+# Photo-deduper
+
+A simple application to help you find and delete duplicate photos, while preserving image EXIF metadata.
+
+This provides a way to inspect duplicate images that have different EXIF metadata, and to make any corrections to the original image before the duplicate is deleted.
+
+## Installation
+
+1. Install Python 3.9 or later
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Application
+
+### GUI Mode
+
+Run the graphical interface:
+
+```bash
+python -m src.photo_deduper.gui
+```
+
+Or use the convenience script:
+
+```bash
+python run.py
+```
+
+### Usage
+
+1. Click "Browse" to select a directory containing photos
+2. Click "Scan" to find duplicate sets
+3. Review each duplicate set:
+   - Original photo is shown on the left
+   - Duplicates are shown to the right
+   - Metadata table shows file info (filename, path, resolution, size, date/time taken, GPS location) and EXIF differences
+4. Use filters to narrow down duplicate sets:
+   - Show false-positives
+   - Show deleted
+   - Has conflicts (differing EXIF values)
+   - Has missing EXIF (fields present in duplicates but not original)
+5. Take actions:
+   - Copy missing EXIF fields from duplicates to original
+   - Copy conflicting EXIF fields from duplicates to original
+   - Delete all duplicates in a set
+   - Mark set as false positive
+6. Use bulk actions to process multiple sets at once
+
+## Features
+
+- **Smart duplicate detection**: Matches photos based on filename similarity and file size
+- **EXIF preservation**: Identifies missing and conflicting metadata
+- **Visual comparison**: See original and duplicates side-by-side
+- **Flexible filtering**: Focus on sets that need attention
+- **Bulk operations**: Process many duplicates efficiently
+- **Safety first**: Confirmation dialogs prevent accidental deletions
+
+## Duplicate Detection Rules
+
+ Photos are considered duplicates if:
+- They have the same filename (exact match), OR
+- One filename (without extension) is a substring of another
+- Both filenames are at least 10 characters long
+- File sizes differ by no more than 100KB
+
+The photo with the shortest filename is chosen as the original. Ties are broken by selecting the photo with the longest file path.

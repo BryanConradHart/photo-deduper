@@ -1,0 +1,8 @@
+{
+  "typeCheckingMode": "standard",
+  "analysis": {
+    "reportMissingTypeStubs": false,
+    "typeStubSearchPaths": ["./typings"]
+  },
+  "exclude": ["build", "dist", ".venv"]
+}

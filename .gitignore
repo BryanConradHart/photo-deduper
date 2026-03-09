@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+venv/
+.env
+*.pyc
+*.pyo
+*.pyd
+.Python
+dist/
+build/
+.eggs/
+.pytest_cache/
+photo_deduper.log
